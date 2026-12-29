@@ -65,10 +65,10 @@ python "<SKILL_DIR>/scripts/generate_report.py" analyze --gradebooks "<成绩单
      > **总结句**：`综上，本课程两个课程目标均已达成，教学整体效果符合预期，学生综合能力得到有效提升。`
 
 ### 第四步：一键渲染 Word 报告与 Excel 计算表并验算（`render`）
-运行 `render` 输出最终成果文件：
+运行 `render` 输出最终成果文件（**默认单独创建专属输出目录**，例如 `<工作目录>/产出报告/<课程名>/`，避免与模板、培养方案和成绩单混放）：
 
 ```bash
-python "<SKILL_DIR>/scripts/generate_report.py" render --gradebooks "<成绩单1.xls>" --config "<course_config.json>" --outdir "<输出目录>"
+python "<SKILL_DIR>/scripts/generate_report.py" render --gradebooks "<成绩单1.xls>" --config "<course_config.json>" --outdir "<工作目录>/产出报告/<课程名>"
 ```
 
 **交付前必做检查**：
