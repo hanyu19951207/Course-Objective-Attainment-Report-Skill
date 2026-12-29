@@ -34,16 +34,25 @@ def cmd_lookup(args):
             if q in c["course_name"].lower() or q == c["course_code"].lower():
                 matches.append((group_name, c))
 
+    # 同时用查询词与已匹配课程的课程名来查找毕业要求矩阵（支持用课程代码反查矩阵）
+    search_names = {q, q.replace("*", "")}
+    for _, c in matches:
+        cn = c["course_name"].lower()
+        search_names.add(cn)
+        search_names.add(cn.replace("*", ""))
+
     matrix_hits = {}
     for m_name, m_dict in db["course_matrices"].items():
         for k_course, inds in m_dict.items():
-            if q in k_course.lower() or k_course.replace("*", "").lower() in q:
+            kl = k_course.lower()
+            kln = kl.replace("*", "")
+            if any(sn and (sn == kln or sn == kl or (len(sn) >= 2 and (sn in kln or kln in sn))) for sn in search_names):
                 matrix_hits[m_name] = {"course_key": k_course, "indicators": inds}
 
     # 展开指标点全文
     expanded_indicators = {}
     for m_name, hit in matrix_hits.items():
-        major_key = "数据科学与大数据技术（专升本）" if "专升本" in m_name else "数据科学与大数据技术"
+        major_key = "人工智能" if "人工智能" in m_name else "数据科学与大数据技术"
         g_reqs = db["graduation_requirements"].get(major_key, {})
         ind_details = []
         for ind_id, weight in hit["indicators"].items():
@@ -62,7 +71,6 @@ def cmd_lookup(args):
         "query": args.query,
         "matched_courses": [{"source": g, **c} for g, c in matches],
         "matrix_mappings": expanded_indicators,
-        "ai_partial_grad_requirements": db["graduation_requirements"].get("人工智能（已提取部分，可随培养方案补充）", {})
     }
     print(json.dumps(out, ensure_ascii=False, indent=2))
 
