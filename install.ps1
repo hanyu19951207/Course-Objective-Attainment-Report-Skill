@@ -2,11 +2,11 @@
 .SYNOPSIS
   Course Objective Attainment Report Skill - Windows 一键安装脚本
 .DESCRIPTION
-  自动将该技能安装到 AI Agent 全局技能目录（兼容 Antigravity / Cursor / Codex / Trae / Claude Code），
+  自动将该技能安装到 AI Agent 全局技能目录（兼容 Antigravity / WorkBuddy / Cursor / Codex / Trae / Claude Code），
   并自动安装所需的 Python 依赖库。
 #>
 param(
-    [ValidateSet("Global", "Workspace", "Claude")]
+    [ValidateSet("Global", "Workspace", "Claude", "WorkBuddy")]
     [string]$Scope = "Global",
     [string]$RepoUrl = "https://github.com/hanyu19951207/Course-Objective-Attainment-Report-Skill.git"
 )
@@ -23,6 +23,7 @@ $LocalRoot = if ($PSScriptRoot -and (Test-Path (Join-Path $PSScriptRoot "SKILL.m
 
 switch ($Scope) {
     "Global"    { $TargetDir = Join-Path $HOME ".agents\skills\$SkillName" }
+    "WorkBuddy" { $TargetDir = Join-Path $HOME ".workbuddy\skills\$SkillName" }
     "Claude"    { $TargetDir = Join-Path $HOME ".claude\skills\$SkillName" }
     "Workspace" { $TargetDir = Join-Path (Get-Location).Path ".agents\skills\$SkillName" }
 }

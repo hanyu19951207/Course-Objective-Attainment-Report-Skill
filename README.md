@@ -22,15 +22,23 @@
 
 ## 🚀 快速安装指南（同事迁移安装三选一）
 
-> **前置环境**：电脑已安装 **Python 3.8+**（或 Anaconda）与 **Git**。兼容 **Google Antigravity、Claude Code、Cursor、Trae、Codex** 等支持 `SKILL.md` 规范的 AI Agent。
+> **前置环境**：电脑已安装 **Python 3.8+**（或 Anaconda）与 **Git**。兼容 **Google Antigravity、WorkBuddy、Claude Code、Cursor、Trae、Codex** 等支持 `SKILL.md` 规范的 AI Agent。
 
 ### 方式一：最简单 —— 复制一句话发给你的 AI Agent 自动安装（推荐）
 
-打开你自己的 AI Agent（如 Antigravity / Claude Code / Cursor），直接复制发送下面这句话：
+**通用 AI Agent（Antigravity / Claude Code / Cursor / Trae / Codex）：**
 
 ```text
 请帮我把 GitHub 仓库 https://github.com/hanyu19951207/Course-Objective-Attainment-Report-Skill 克隆安装到我的全局技能目录 ~/.agents/skills/course-attainment-report 中，并帮我执行 pip install -r requirements.txt 安装好 Python 依赖。
 ```
+
+**WorkBuddy 专用安装提示词：**
+
+```text
+请帮我把 GitHub 仓库 https://github.com/hanyu19951207/Course-Objective-Attainment-Report-Skill 克隆安装到我的 WorkBuddy 技能目录 ~/.workbuddy/skills/course-attainment-report 中，并帮我执行 pip install -r requirements.txt 安装好 Python 依赖。
+```
+
+*(注：如果是 Windows 且 `~/.workbuddy/skills` 尚未创建，请让 WorkBuddy 自动创建该目录；克隆完成后确认 `~/.workbuddy/skills/course-attainment-report/SKILL.md` 存在即可。)*
 
 ### 方式二：命令行一键安装（安装一次，所有文件夹永久可用）
 
@@ -45,7 +53,7 @@ git clone https://github.com/hanyu19951207/Course-Objective-Attainment-Report-Sk
 powershell -ExecutionPolicy Bypass -File "$HOME\.agents\skills\course-attainment-report\install.ps1"
 ```
 
-*(注：如果你使用的是 Claude Code，可在脚本后加上 `-Scope Claude`；如果只想安装到当前项目目录，加上 `-Scope Workspace`。也兼容 `npx skills add hanyu19951207/Course-Objective-Attainment-Report-Skill`。)*
+*(注：如果你使用的是 WorkBuddy，可在脚本后加上 `-Scope WorkBuddy`；使用 Claude Code 加上 `-Scope Claude`；如果只想安装到当前项目目录，加上 `-Scope Workspace`。也兼容 `npx skills add hanyu19951207/Course-Objective-Attainment-Report-Skill`。)*
 
 **macOS / Linux（打开终端运行）：**
 
@@ -71,7 +79,7 @@ bash ~/.agents/skills/course-attainment-report/install.sh
 
 安装完成后，把你的成绩登记表（`.xls` 或 `.xlsx`）拖进工作区文件夹，直接对 AI Agent 说：
 
-> **示例 1（已收录专业课程，如数据科学与大数据技术本科/专升本）：**
+> **示例 1（已收录专业课程，如数据科学与大数据技术、人工智能本科）：**
 > “帮我根据 `2025-2026-2-B083861-《机器学习》卷二成绩登记表.xls` 生成一份课程目标达成情况分析及持续改进报告，课程负责人是张老师，任课教师是张老师、李老师。”
 
 > **示例 2（多班级合写同一份报告）：**

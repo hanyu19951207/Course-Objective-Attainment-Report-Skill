@@ -3,14 +3,15 @@
 set -euo pipefail
 
 SKILL_NAME="course-attainment-report"
-SCOPE="${1:-global}" # global | workspace | claude
+SCOPE="${1:-global}" # global | workbuddy | workspace | claude
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 case "$SCOPE" in
   global)    TARGET_DIR="$HOME/.agents/skills/$SKILL_NAME" ;;
+  workbuddy) TARGET_DIR="$HOME/.workbuddy/skills/$SKILL_NAME" ;;
   claude)    TARGET_DIR="$HOME/.claude/skills/$SKILL_NAME" ;;
   workspace) TARGET_DIR="$(pwd)/.agents/skills/$SKILL_NAME" ;;
-  *) echo "用法: ./install.sh [global|workspace|claude]"; exit 1 ;;
+  *) echo "用法: ./install.sh [global|workbuddy|workspace|claude]"; exit 1 ;;
 esac
 
 echo "==> 正在安装 [$SKILL_NAME] 到: $TARGET_DIR"
