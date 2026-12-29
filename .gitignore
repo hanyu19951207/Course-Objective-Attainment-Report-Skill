@@ -1,0 +1,20 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+
+# OS & Office lock files
+.DS_Store
+Thumbs.db
+~$*
+
+# Prevent accidental commit of student gradebooks or generated reports
+*.xls
+*成绩单*
+*成绩登记表*
+*达成度计算表格*.xlsx
+*持续改进报告*.docx
+output/
+scratch/
